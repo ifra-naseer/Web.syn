@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabbed Section</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:700px;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.tabs{
+    display:flex;
+    border-bottom:2px solid #ddd;
+}
+
+.tab-btn{
+    flex:1;
+    padding:15px;
+    border:none;
+    background:none;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+.tab-btn.active{
+    color:#007bff;
+    border-bottom:3px solid #007bff;
+    font-weight:bold;
+}
+
+.tab-content{
+    display:none;
+    padding:20px 0;
+    animation:fadeIn 0.4s ease;
+}
+
+.tab-content.active{
+    display:block;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="overview">Overview</button>
+        <button class="tab-btn" data-tab="info">Info</button>
+        <button class="tab-btn" data-tab="contact">Contact</button>
+    </div>
+
+    <div id="overview" class="tab-content active">
+        <h2>Overview</h2>
+        <p>Welcome to our website. This is the overview section.</p>
+    </div>
+
+    <div id="info" class="tab-content">
+        <h2>Info</h2>
+        <p>Here you can find detailed information about our services.</p>
+    </div>
+
+    <div id="contact" class="tab-content">
+        <h2>Contact</h2>
+        <p>Email: example@gmail.com<br>Phone: +92 300 1234567</p>
+    </div>
+</div>
+
+<script>
+const tabs = document.querySelectorAll(".tab-btn");
+const contents = document.querySelectorAll(".tab-content");
+
+tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+
+        tabs.forEach(btn => btn.classList.remove("active"));
+        contents.forEach(content => content.classList.remove("active"));
+
+        tab.classList.add("active");
+
+        const target = document.getElementById(tab.dataset.tab);
+        target.classList.add("active");
+    });
+});
+</script>
+
+</body>
+</html>
